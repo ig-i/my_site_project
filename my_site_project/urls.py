@@ -26,6 +26,7 @@ urlpatterns = [
 
     # (регистрация и авторизация)
     path('signup/', views.signup_user, name='signupuser'),
+    path('login/', views.login_user, name='login'),
 
     # Главная страница
     path('', views.index, name='index'),
@@ -37,6 +38,7 @@ urlpatterns = [
     path('zakaz/<str:pk>/', views.zakaz, name='zakaz'),
     path('thanks/', views.thanks_page, name='thanks_page'),
     path('thank/', views.thank_page, name='thank_page'),
+    path('condition/', views.condition_page, name='condition_page'),
     path('ckeditor/', include('ckeditor_uploader.urls')),  # админка
 
 

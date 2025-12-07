@@ -1,8 +1,16 @@
 from django import forms
 from .models import *
-
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
+
+
+class UserLoginForm(AuthenticationForm):
+    username = forms.CharField(label="Логин", widget=forms.TextInput(attrs={'class': 'form-input'}))
+    password = forms.CharField(label="Пароль", widget=forms.PasswordInput(attrs={'class': 'form-input'}))
+
+    class Meta:
+        model = User
+        fields = ['username', 'password']
 
 
 class RegisterUserForm(UserCreationForm):  # переопределили стандартную форму регистрации
@@ -16,13 +24,14 @@ class RegisterUserForm(UserCreationForm):  # переопределили ста
         fields = ['username', 'email', 'password1', 'password2']
 
 
-class RegisterForm(forms.Form):  # форма обратной связи (не связанная с моделью)
+class OrdercarForm(forms.Form):  # форма заказа авто (не связанная с моделью)
     name = forms.CharField(label="Имя", max_length=255)
     telephone = forms.CharField(label="Телефон", max_length=255)
-    email = forms.EmailField(label="Email")
+    car_name = forms.CharField(label="Модель", max_length=255)
+    car_color = forms.CharField(label="Цвет", max_length=255)
+    car_year = forms.CharField(label="Год выпуска", max_length=255)
 
 
-class RegistrationForm(forms.Form):
+class CallForm(forms.Form):  # форма обратной связи
     name = forms.CharField(label="Имя", max_length=255)
     telephone = forms.CharField(label="Телефон", max_length=255)
-

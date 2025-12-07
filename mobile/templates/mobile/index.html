@@ -5,26 +5,27 @@
 
 <div class="container" style="position">
     <a href="{% url 'contact' %}"><img src="{% static 'mobile/2.jpg' %}"></a>
-    <a href="https://api.whatsapp.com/send?phone=79209076492">
-        <img src="{% static 'mobile/whatsapp-logo.png' %}">написать в WhatsApp </a>
+    <a class="telegram-number" href="https://t.me/" style="padding: 10px 25px; font-size: 1,5rem; font-weight: 600;">
+        <img style="padding-bottom: 2px;" width="25" src="{% static 'mobile/telegram-color.png' %}">написать в Telegram
+    </a>
 
 
     <div class="social-box">
 
     </div>
 
-    <div class="collapse navbar" id="navbarResponsive">
+    <div class="collapse_navbar" id="navbarResponsive">
         <ul class="navbar-auto">
 
             <li class="item text">
                 <span style="color"><img src="{% static 'mobile/map-ico.png' %}"> г.Владимир</span><br>
-                <span style="color  ">ул. Мира 57А, офис 208 </span>
-            </li>
+                <span style="color">ул. Мира 57А, офис 208 </span></li>
 
-            <li class="nav-item"><a class="avenir" href="tel:89209076492"
+            <li class="nav-item"><a class="avenir" href="#"
                                     style="color: #000; padding: 10px 40px; font-size: 1.5rem; font-weight: 500;">
                 <img style="padding-bottom: 2px;" src="{% static 'mobile/phone-ic.png' %}"> 8-920-907-64-92</a></li>
-            <li class="nav-item"><a class="btn" href="{% url 'contact' %}" style="color">заказать звонок</a></li>
+            <li class="nav-item"><a class="btn" href="{% url 'contact' %}" style="padding: 5px;">ЗАКАЗАТЬ ЗВОНОК</a></li>
+            <li class="nav-item"><a href="{% url 'login' %}"><img src="{% static 'mobile/12.jpg' %}"></a></li>
         </ul>
 
     </div>
@@ -36,9 +37,11 @@
 <div class="menu">
     <ul>
         <li><a href="{% url 'company' %}">О нас</a></li>
-        <li><a href="{% static 'mobile/договор.doc' %} " target="_blank">Условия</a></li>
+        <li><a href="{% url 'condition_page' %}">Условия</a></li>
+        <li><a href="{% static 'mobile/договор.doc' %} " target="_blank">Документы</a></li>
         <li><a href="{% url 'contact' %}">Контакты</a></li>
         <li><a href="{% url 'signupuser' %}">Регистрация</a></li>
+<!--        <li><a href="{% url 'login' %}">Войти</a></li>-->
     </ul>
 
 </div>
@@ -104,29 +107,19 @@
                 </form>
             </div>
 
-                <!--        <div class="justify-content">-->
-                <!--            <div class="col">-->
-                <!--                <form class="form" action="send2.php" method="POST">-->
-                <!--                    <div>-->
-                <!--                        <input type="hidden" name="send" value="1">-->
-                <!--                        <input type="text" name="name" placeholder="Имя" class="btn-group2">-->
-                <!--                        <input type="text" name="telefon" placeholder="Телефон" class="btn-group2">-->
-                <!--                        <button type="submit" class="btn-form">Отправить</button>-->
-                <!--                    </div>-->
-                <!--                </form>-->
-                <!--            </div>-->
-
 
             <div class="col-2">
 
-                <a class="avenir" href="tel:89209076490"
+                <a class="avenir" href="#"
                    style="color: #000; padding: 10px 30px; font-size: 2rem; font-weight: 500;">
                     <img style="padding-bottom: 5px;" src="{% static 'mobile/phone-ic.png' %}">
                     8-920-907-64-90
                 </a>
 
-                <a href="https://api.whatsapp.com/send?phone=79209076492">
-                    <img src="{% static 'mobile/whatsapp-logo.png' %}">написать в WhatsApp
+                <a class="telegram-number" href="https://t.me/"
+                   style="padding: 10px 30px; font-size: 1.5rem; font-weight: 500;">
+                    <img style="padding-bottom: 2px;" width="25" src="{% static 'mobile/telegram-color.png' %}">написать
+                    в Telegram
                 </a>
             </div>
         </div>

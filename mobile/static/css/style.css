@@ -8,26 +8,80 @@ body{
 }
 
 .container{
+    
     position: relative;
     display: flex;
     justify-content: space-between;
+       
+}
+.container1{
+    margin: 30px;
+    /* padding: 20px 40px; */
+     justify-content: space-between;
+     box-sizing: border-box;    
+}
+.col-md-3, .col-md-6{
+    text-align: center;
+}
+.avept2{
+    margin-top: 5px;
     
+}
+.howit-wrap{
+     
+     /* justify-content: center;   */
+     /* align-items: center;  */
+     text-align: center; 
+}
+
+.row-1{
+   
+     display: flex;
+     justify-content: space-between;
+     box-sizing: border-box;   
     
+}
+.row-3{
+     display: flex;
+     justify-content: space-between;
+     box-sizing: border-box;
+    
+     
+}
+.wrap1{
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 10px 30px;
+    box-sizing: border-box;
+    
+}
+
+.fulbo{
+    text-align: center;
+}
+
+.color1{
+    color: #dc3545;
+
+
+}
+.color2{
+    /* list-style: none; */
+    text-decoration: none;
     
 }
 .navbar-auto{
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    list-style: none;
+    
 }
-
 
 .nav-item{
     padding: 5px 25px;
     color:  #667;
-    font-size: 12px;
-    padding: 5px 25px;
+    /* font-size: 12px; */
+    /* padding: 5px 25px; */
     font-weight: bold;
 }
 
@@ -45,8 +99,9 @@ body{
 
 .img{
     justify-content: space-between;
-    padding: 10px 20px;
-    box-shadow: 0 2px 12px 2px #003366; 
+    /* padding: 10px 20px; */
+    box-shadow: 0 2px 12px 2px #003366;
+   
  }
 
 .wrap{
@@ -75,10 +130,10 @@ h2, h1{
 .menu{
     background: #003366;
     cursor: pointer;
-     
-
 }
-
+.navbar-auto{
+list-style: none;
+}
 .menu ul{
     list-style: none;
     padding: 0;
@@ -102,17 +157,6 @@ h2, h1{
      margin-left: 6px;
 }
     
-/* .btn11 {
-    padding: 10px 22px;
-    background-color: #dc3545;
-    color: #FFF;
-    border-radius: 5px;
-    margin-top: 15px;
-    list-style: none;
-    font-weight: bold;
-    text-decoration: none; 
-} */
-
 .btn1 {
     /* display: inline-block; */
     background-color: #dc3545;
@@ -147,18 +191,6 @@ h2, h1{
     margin-bottom: 6px;  
 }
 
-
-/* .btn22 {
-    padding: 10px 22px;
-    background-color: #b3b4b4;
-    color: #FFF;
-    border-radius: 5px;
-    margin-top: 15px;
-    text-decoration: none;
-    list-style: none;
-    font-weight: bold;
-} */
-
 .btn1 .p{
      font-weight: bold;
 
@@ -176,10 +208,11 @@ h2, h1{
     
 }
 
-
-a:hover {
-    color: #c0bd15;
+a:hover{
+    color: #c0bd15 !important;
 }
+
+
 .justify-content{
     display: flex;
     justify-content: space-between;
@@ -199,16 +232,11 @@ a:hover {
 .zac-2 input{
   width: 100%; 
   padding: 5px;
-
-  
+ 
   /* margin-bottom: 15px; */
   box-sizing: border-box; 
 }
 
-/* .d{
-   display: flex; 
-   justify-content: space-between;
-} */
 .btn-form {
     font-weight: bold;
     background-color: #dc3545;
@@ -261,7 +289,7 @@ input, button{
     
 }
 .btn4{
-     border: 2px solid #264b5d;
+    border: 2px solid #264b5d;
     width: 90%;
     padding: 10px;
     font-size: 20px;
@@ -278,13 +306,7 @@ input, button{
     background-color: #dc3545;
     font-weight: bold;   
 }
-/* .col-2{
-   
-     display: flex;
-     justify-content: space-between;
-     box-sizing: border-box;   
-    
-} */
+
 form label{
     font-size: 18px;
 }

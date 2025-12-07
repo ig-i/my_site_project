@@ -1,35 +1,79 @@
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ObjectDoesNotExist
 from django.db import IntegrityError
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import login
 from mobile.models import Mobile
-from .forms import RegisterForm, RegistrationForm, RegisterUserForm                           # импортируем форму
+from mobile.models import UserForm  # модель обратная связь
+from mobile.models import CarForm  # модель заказ авто
+from .forms import RegisterUserForm, CallForm, OrdercarForm, UserLoginForm  # импортируем форму
+from telebot.send_message import send_telegram, send_telegram2
+from django.contrib import messages
+from django.contrib import auth
 
 
 # регистрация и автоматическая авторизация
+# def signup_user(request):
+#     if request.method == "GET":
+#         return render(request, 'mobile/signupuser.html', {'form': RegisterUserForm()})
+#     else:
+#         if request.POST['password1'] == request.POST['password2']:  # создать нового  пользователя
+#
+#             try:
+#                 user = User.objects.create_user(request.POST['username'], password=request.POST['password1'])
+#                 user.save()                                         # сохраняем нового пользователя
+#                 login(request, user)
+#                 messages.info(request, "Вы прошли регистрацию!")
+#                 return redirect('index')  # перенаправляем пользователя на главную страницу
+#             except IntegrityError:
+#                 return render(request, 'mobile/signupuser.html',
+#                               {'form': RegisterUserForm(),
+#                                'error': 'Такое имя пользователя уже существует. Задайте другое'})
+#         else:
+#             return render(request, 'mobile/signupuser.html',
+#                           {'form': RegisterUserForm(), 'error': 'Пароли не совпадают'})
+
+
 def signup_user(request):
     if request.method == "GET":
         return render(request, 'mobile/signupuser.html', {'form': RegisterUserForm()})
     else:
         if request.POST['password1'] == request.POST['password2']:  # создать нового  пользователя
+
             try:
                 user = User.objects.create_user(request.POST['username'], password=request.POST['password1'])
-                user.save()  # сохраняем нового пользователя
+                user.save()   # сохраняем нового пользователя
                 login(request, user)
+                messages.info(request, 'Вы прошли регистрацию!')
                 return redirect('index')  # перенаправляем пользователя на главную страницу
             except IntegrityError:
-                return render(request, 'mobile/signupuser.html',
-                              {'form': RegisterUserForm(),
-                               'error': 'Такое имя пользователя уже существует. Задайте другое'})
-
+                messages.error(request, 'Такое имя пользователя уже существует. Задайте другое')
+                return render(request, 'mobile/signupuser.html', {'form': RegisterUserForm()})
         else:
-            return render(request, 'mobile/signupuser.html',
-                          {'form': RegisterUserForm(), 'error': 'Пароли не совпадают'})
+            messages.error(request, 'Пароли не совпадают')
+            return render(request, 'mobile/signupuser.html', {'form': RegisterUserForm()})
+
+
+def login_user(request):
+    if request.method == "POST":
+        form = UserLoginForm(data=request.POST)
+        if form.is_valid():
+            username = request.POST['username']
+            password = request.POST['password']
+            user = auth.authenticate(username=username, password=password)
+            if user and user.is_active:
+                auth.login(request, user)
+                return redirect('index')
+    else:
+        form = UserLoginForm()
+    context = {'title': 'Авторизация', 'form': form}
+    return render(request, 'mobile/login.html', context)
 
 
 def index(request):
     projects = Mobile.objects.all()
-    return render(request, 'mobile/index.html', {'projects': projects, 'form': RegistrationForm()})
+    return render(request, 'mobile/index.html', {'projects': projects, 'form': CallForm()})
 
 
 def detail(request, pk):
@@ -43,66 +87,58 @@ def company(request):
     return render(request, 'mobile/company.html', {'projects': projects})
 
 
+def condition_page(request):
+    projects = Mobile.objects.all()
+    return render(request, 'mobile/condition.html', {'projects': projects})
+
+
 def contact(request):
     projects = Mobile.objects.all()
-    return render(request, 'mobile/contact.html', {'projects': projects})
+    return render(request, 'mobile/contact.html', {'projects': projects, 'form': CallForm()})
 
 
+@login_required(login_url='/login')
 def zakaz(request, pk):
     zakaz_obj = Mobile.objects.get(id=pk)
-    return render(request, 'mobile/zakaz.html', {'zakaz': zakaz_obj, 'form': RegisterForm()})
+    return render(request, 'mobile/zakaz.html', {'zakaz': zakaz_obj, 'form': OrdercarForm()})
 
 
-def thanks_page(request):
+def thanks_page(request):  # форма заказ модели авто
     if request.POST:
-        name = request.POST['name']                # забираем данные пользователя  из полей формы
+        name = request.POST['name']  # забираем данные пользователя из полей формы
         telephone = request.POST['telephone']
-        email = request.POST['email']
-        element = Mobile(name=name, telephone=telephone, email=email, year=year)
+        car_name = request.POST['car_name']
+        car_color = request.POST['car_color']
+        car_year = request.POST['car_year']
+        element = CarForm(name=name, telephone=telephone, car_name=car_name, car_color=car_color,
+                          car_year=car_year)
         element.save()
+        send_telegram2(tg_name=name, tg_phone=telephone, tg_car_name=car_name, tg_color=car_color, tg_year=car_year)
         return render(request, 'mobile/thanks.html', {'name': name})
     else:
-        return render(request, 'mobile/thanks.html')
+        return render(request, 'mobile/index.html')
 
 
-def thank_page(request):
+def thank_page(request):  # форма обратная связь
     if request.POST:
-        name = request.POST['name']                # забираем данные пользователя  из полей формы
+        name = request.POST['name']           # забираем данные пользователя из полей формы
         telephone = request.POST['telephone']
-        element = Mobile(name=name, telephone=telephone)
+        element = UserForm(name=name, telephone=telephone)
         element.save()
+        send_telegram(tg_name=name, tg_phone=telephone)
         return render(request, 'mobile/thank.html', {'name': name})
     else:
-        return render(request, 'mobile/thank.html')
-#
-# def form_valid(request, form):
-#     user = form.save()
-#     print(form.cleaned_data, user)
-#     if request.method == "POST":
-#         return render(request, 'mobile/zakaz.html', {'form': RegisterForm()})
-#     subject = "Message"
-#     body = {                                          # получаем из полей формы значения
-#         'name': form.cleaned_data['name'],
-#         'telephone': form.cleaned_data['telephone'],
-#         'email': form.cleaned_data['email'],
-#         'title': form.cleaned_data['title'],
-#         'text': form.cleaned_data['text'],
-#         'year': form.cleaned_data['year'],
-#     }
-#     message = "\n".join(body.values())
-#     try:
-#         send_mail(                                        # передаем параметры
-#             subject,                                      # тема письма
-#             message,                                      # само сообщение (тело письма)
-#             form.cleaned_data['email'],                   # от кого будет отправляться письмо
-#             ['admin@localhost']                # список адресатов которые будут получать эти письма
-#         )
-#     except BadHeaderError:
-#         return HttpResponse("Данные не отправлены")
-#     return redirect('index')
+        return render(request, 'mobile/index.html')
 
-# def register(request):
-#     if request.method == "POST":
-#         return render(request, 'mobile/zakaz.html', {'form': RegisterForm()})
+
+# def thanks_register(request):  # форма регистр. и авториз.
+#     if request.POST:
+#         username = request.POST['username']           # забираем данные пользователя из полей формы
+#         email = request.POST['email']
+#         password1 = request.POST['password1']
+#         password2 = request.POST['password2']
+#         element = RegisterUserForm(username=username, email=email, password1=password1, password2=password2)
+#         element.save()
+#         return render(request, 'mobile/thanks_register.html')
 #     else:
-#         return render(request, 'mobile/zakaz.html', {'form': RegisterForm()})
+#         return render(request, 'mobile/index.html')
